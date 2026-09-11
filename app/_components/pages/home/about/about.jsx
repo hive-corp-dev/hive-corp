@@ -2,6 +2,7 @@ import Container from "@/app/_components/common/container/container";
 import styles from "./about.module.scss";
 import { openSans } from "@/app/_utils/fonts";
 import SectionTitle from "@/app/_components/common/section-title/section-title";
+import { BUSINESS_ACTIVITIES, BUSINESS_INFO, MAIL_ADDRESS, PHONE_NUMBER, PHONE_NUMBER_TEL } from "@/app/_data/data";
 
 export default function About() {
   return (
@@ -15,11 +16,13 @@ export default function About() {
           <dl className={styles.list}>
             <div className={styles.item}>
               <dt>屋号</dt>
-              <dd>HIVE（ハイブ）</dd>
+              <dd>
+                {BUSINESS_INFO.name}（{BUSINESS_INFO.nameKana}）
+              </dd>
             </div>
             <div className={styles.item}>
               <dt>代表者</dt>
-              <dd>赤尾 起弥</dd>
+              <dd>{BUSINESS_INFO.representative}</dd>
             </div>
             <div className={styles.item}>
               <dt>設立年月</dt>
@@ -28,19 +31,36 @@ export default function About() {
             <div className={styles.item}>
               <dt>所在地</dt>
               <dd>
-                〒530-0001
+                〒{BUSINESS_INFO.postalCode}
                 <br />
-                大阪府大阪市北区梅田1-1-3大阪駅前第3ビル 29階
+                {BUSINESS_INFO.addressLine1}
+                <br />
+                {BUSINESS_INFO.addressLine2}
+              </dd>
+            </div>
+            <div className={styles.item}>
+              <dt>電話番号</dt>
+              <dd>
+                <a href={PHONE_NUMBER_TEL} className={styles.link}>
+                  {PHONE_NUMBER}
+                </a>
+              </dd>
+            </div>
+            <div className={styles.item}>
+              <dt>メールアドレス</dt>
+              <dd>
+                <a href={`mailto:${MAIL_ADDRESS}`} className={styles.link}>
+                  {MAIL_ADDRESS}
+                </a>
               </dd>
             </div>
             <div className={styles.item}>
               <dt>事業内容</dt>
               <dd>
                 <ul>
-                  <li>ホームページ・ウェブサイト制作</li>
-                  <li>ECサイト制作</li>
-                  <li>ホームページの保守・運用</li>
-                  <li>コーディング代行</li>
+                  {BUSINESS_ACTIVITIES.map((activity) => (
+                    <li key={activity}>{activity}</li>
+                  ))}
                 </ul>
               </dd>
             </div>

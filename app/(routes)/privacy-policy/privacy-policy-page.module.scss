@@ -76,6 +76,11 @@
   font-size: 1.5rem;
   line-height: 2.25;
 
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
   @include sp {
     font-size: 1.4rem;
     line-height: 2;

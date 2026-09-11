@@ -30,6 +30,17 @@ export default function Business() {
             </li>
             <li className={styles.item}>
               <div className={styles.thumb}>
+                <Image src="/images/service.png" width={1200} height={1200} alt="" />
+              </div>
+              <div className={styles.text}>
+                <h3>スマートフォンアプリ・Webアプリ開発</h3>
+                <p>
+                  日常生活や業務上の課題を解決するスマートフォンアプリおよびWebアプリの企画・開発・運営を行います。企画設計からUI・UX設計、開発、公開後の改善・保守まで継続的に取り組みます。
+                </p>
+              </div>
+            </li>
+            <li className={styles.item}>
+              <div className={styles.thumb}>
                 <Image src="/images/service-02.png" width={1200} height={1200} alt="" />
               </div>
               <div className={styles.text}>

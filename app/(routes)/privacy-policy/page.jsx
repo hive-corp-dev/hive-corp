@@ -1,6 +1,6 @@
 import { openSans } from "@/app/_utils/fonts";
 import Container from "@/app/_components/common/container/container";
-import { MAIL_ADDRESS } from "@/app/_data/data";
+import { MAIL_ADDRESS, PHONE_NUMBER, PHONE_NUMBER_TEL } from "@/app/_data/data";
 import styles from "./privacy-policy-page.module.scss";
 import { outputMetadata } from "@/app/_utils/outputMetadata";
 import { PRIVACY_METADATA } from "@/app/_data/metadata";
@@ -218,7 +218,9 @@ export default function PrivacyPage() {
             <p>
               当方は、個人情報の取扱いに関する担当窓口及び責任者を以下の通り設けます。
               <br />
-              メールアドレス：{MAIL_ADDRESS}
+              メールアドレス：<a href={`mailto:${MAIL_ADDRESS}`}>{MAIL_ADDRESS}</a>
+              <br />
+              電話番号：<a href={PHONE_NUMBER_TEL}>{PHONE_NUMBER}</a>
               <br />
               個人情報苦情・相談窓口責任者 赤尾 起弥
             </p>
