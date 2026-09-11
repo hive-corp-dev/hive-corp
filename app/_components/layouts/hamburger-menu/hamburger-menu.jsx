@@ -21,19 +21,19 @@ export default function HamburgerMenu() {
       <div className={styles.inner}>
         <ul className={`${styles.list} ${openSans.className}`}>
           <li>
-            <a href="/#business" onClick={closeHamburgerMenu}>
+            <Link href="/#business" onClick={closeHamburgerMenu}>
               <span>BUSINESS</span>
-            </a>
+            </Link>
           </li>
           <li>
-            <a href="/#service" onClick={closeHamburgerMenu}>
+            <Link href="/#service" onClick={closeHamburgerMenu}>
               <span>SERVICE</span>
-            </a>
+            </Link>
           </li>
           <li>
-            <a href="/#about" onClick={closeHamburgerMenu}>
+            <Link href="/#about" onClick={closeHamburgerMenu}>
               <span>ABOUT</span>
-            </a>
+            </Link>
           </li>
           <li>
             <Link href="/blog" onClick={closeHamburgerMenu}>
@@ -41,9 +41,9 @@ export default function HamburgerMenu() {
             </Link>
           </li>
           <li>
-            <a href="/#contact" onClick={closeHamburgerMenu}>
+            <Link href="/#contact" onClick={closeHamburgerMenu}>
               <span>CONTACT</span>
-            </a>
+            </Link>
           </li>
         </ul>
 
@@ -63,8 +63,9 @@ export default function HamburgerMenu() {
                   className={styles.bannerImg}
                   src="/images/codehive-banner.png"
                   alt="CodeHive"
-                  width={200}
-                  height={60}
+                  width={1081}
+                  height={321}
+                  sizes="200px"
                 />
               </a>
             </li>
@@ -75,8 +76,9 @@ export default function HamburgerMenu() {
                   className={styles.bannerImg}
                   src="/images/echive-banner.png"
                   alt="ECHive"
-                  width={200}
-                  height={60}
+                  width={1280}
+                  height={380}
+                  sizes="200px"
                 />
               </a>
             </li>
@@ -85,7 +87,7 @@ export default function HamburgerMenu() {
 
         <div className={styles.logo}>
           <Link href="/" onClick={closeHamburgerMenu}>
-            <Image src="/images/logo-text-white.svg" width={140} height={33} alt="HIVE Logo" />
+            <Image src="/images/logo-text-white.svg" width={469} height={118} alt="HIVE Logo" />
           </Link>
         </div>
         <p className={styles.catch}>

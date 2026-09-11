@@ -13,7 +13,7 @@ export default function Footer() {
           <div className={styles.content}>
             <div className={styles.infoWrap}>
               <Link href="/" className={`${styles.logo} ${openSans.className}`}>
-                <Image src="/images/logo-text-white.svg" width={140} height={33} alt="HIVE Logo" />
+                <Image src="/images/logo-text-white.svg" width={469} height={118} alt="HIVE Logo" />
               </Link>
 
               <p className={styles.catch}>
@@ -69,8 +69,10 @@ export default function Footer() {
                     className={styles.bannerImg}
                     src="/images/codehive-banner.png"
                     alt="CodeHive"
-                    width={200}
-                    height={60}
+                    width={1081}
+                    height={321}
+                    sizes="200px"
+                    loading="eager"
                   />
                 </a>
                 <a href={`${ECHIVE_URL}`} target="_blank" rel="noopener" className={styles.banner}>
@@ -79,8 +81,10 @@ export default function Footer() {
                     className={styles.bannerImg}
                     src="/images/echive-banner.png"
                     alt="ECHive"
-                    width={200}
-                    height={60}
+                    width={1280}
+                    height={380}
+                    sizes="200px"
+                    loading="eager"
                   />
                 </a>
               </div>

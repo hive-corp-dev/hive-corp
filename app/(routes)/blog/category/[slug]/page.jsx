@@ -22,16 +22,18 @@ export async function generateStaticParams() {
   }));
 }
 
-export const generateMetadata = ({ params }) => {
+export const generateMetadata = async ({ params }) => {
+  const { slug } = await params;
   return outputMetadata(
-    `${getCategoryLabelBySlug(params.slug)} - カテゴリー | ブログ`,
+    `${getCategoryLabelBySlug(slug)} - カテゴリー | ブログ`,
     BLOG_ARCHIVE_METADATA.description,
-    `${BLOG_CATEGORY_PATH}${params.slug}`
+    `${BLOG_CATEGORY_PATH}${slug}`
   );
 };
 
 export default async function BlogArchivePage({ params }) {
-  const categoryPosts = postsSortedByDate.filter((post) => post.category === params.slug);
+  const { slug } = await params;
+  const categoryPosts = postsSortedByDate.filter((post) => post.category === slug);
 
   return (
     <>
@@ -42,13 +44,13 @@ export default async function BlogArchivePage({ params }) {
             <section className={styles.archive}>
               <div className={styles.catTitle}>
                 <span className={openSans.className}>CATEGORY - </span>
-                {getCategoryLabelBySlug(params.slug)}
+                {getCategoryLabelBySlug(slug)}
               </div>
               <ul className={styles.list}>
-                {categoryPosts.map((post) => {
+                {categoryPosts.map((post, index) => {
                   return (
                     <li key={post._meta.path} className={styles.item}>
-                      <BlogCard postData={post} isHorizontal={true} />
+                      <BlogCard postData={post} isHorizontal={true} isPriority={index < 2} />
                     </li>
                   );
                 })}
@@ -59,7 +61,7 @@ export default async function BlogArchivePage({ params }) {
         </Container>
       </div>
       <Breadcrumb
-        paths={[{ name: "ブログ", slug: "/blog" }, { name: `カテゴリー - ${getCategoryLabelBySlug(params.slug)}` }]}
+        paths={[{ name: "ブログ", slug: "/blog" }, { name: `カテゴリー - ${getCategoryLabelBySlug(slug)}` }]}
       />
     </>
   );

@@ -21,16 +21,18 @@ export async function generateStaticParams() {
   }));
 }
 
-export const generateMetadata = ({ params }) => {
+export const generateMetadata = async ({ params }) => {
+  const { slug } = await params;
   return outputMetadata(
-    `${getTagLabelBySlug(params.slug)} - タグ | ブログ`,
+    `${getTagLabelBySlug(slug)} - タグ | ブログ`,
     BLOG_ARCHIVE_METADATA.description,
-    `${BLOG_TAG_PATH}${params.slug}`
+    `${BLOG_TAG_PATH}${slug}`
   );
 };
 
 export default async function BlogArchivePage({ params }) {
-  const tagPosts = postsSortedByDate.filter((post) => post.tags.includes(params.slug));
+  const { slug } = await params;
+  const tagPosts = postsSortedByDate.filter((post) => post.tags.includes(slug));
 
   return (
     <>
@@ -41,7 +43,7 @@ export default async function BlogArchivePage({ params }) {
             <section className={styles.archive}>
               <div className={styles.catTitle}>
                 <span className={openSans.className}>TAG - </span>
-                {getTagLabelBySlug(params.slug)}
+                {getTagLabelBySlug(slug)}
               </div>
               {/* if there's at least 1 post */}
               {tagPosts.length === 0 && (
@@ -51,10 +53,10 @@ export default async function BlogArchivePage({ params }) {
               )}
 
               <ul className={styles.list}>
-                {tagPosts.map((post) => {
+                {tagPosts.map((post, index) => {
                   return (
                     <li key={post._meta.path} className={styles.item}>
-                      <BlogCard postData={post} isHorizontal={true} />
+                      <BlogCard postData={post} isHorizontal={true} isPriority={index < 2} />
                     </li>
                   );
                 })}
@@ -65,7 +67,7 @@ export default async function BlogArchivePage({ params }) {
           <BlogArchiveSidebar />
         </Container>
       </div>
-      <Breadcrumb paths={[{ name: "ブログ", slug: "/blog" }, { name: `タグ - ${getTagLabelBySlug(params.slug)}` }]} />
+      <Breadcrumb paths={[{ name: "ブログ", slug: "/blog" }, { name: `タグ - ${getTagLabelBySlug(slug)}` }]} />
     </>
   );
 }

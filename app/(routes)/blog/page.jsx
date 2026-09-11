@@ -26,10 +26,10 @@ export default async function BlogArchivePage() {
             <section className={styles.archive}>
               <div className={styles.catTitle}>全カテゴリーの記事</div>
               <ul className={styles.list}>
-                {postsSortedByDate.map((post) => {
+                {postsSortedByDate.map((post, index) => {
                   return (
                     <li key={post._meta.path} className={styles.item}>
-                      <BlogCard postData={post} isHorizontal={true} />
+                      <BlogCard postData={post} isHorizontal={true} isPriority={index < 2} />
                     </li>
                   );
                 })}

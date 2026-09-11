@@ -9,7 +9,8 @@ import { PiClock } from "react-icons/pi";
 
 import { getCategoryLabelBySlug, getTagLabelBySlug } from "@/app/_utils/blog";
 
-export default function BlogCard({ postData, isHorizontal }) {
+// isPriority: ページ表示時に画面内に入る先頭カードで true にし、遅延読み込みを無効化する（LCP対策）
+export default function BlogCard({ postData, isHorizontal, isPriority = false }) {
   const {
     title,
     description,
@@ -23,7 +24,7 @@ export default function BlogCard({ postData, isHorizontal }) {
   return (
     <Link href={`/blog/${path}`} className={`${styles.link} ${isHorizontal && styles.isHorizontal}`}>
       <div className={styles.thumb}>
-        <Image src={thumbnail} width={1600} height={900} alt={title} />
+        <Image src={thumbnail} width={1600} height={900} alt={title} loading={isPriority ? "eager" : undefined} />
       </div>
       <div className={styles.body}>
         <div className={styles.info}>

@@ -36,8 +36,8 @@ export default function Header() {
         <Container>
           <div className={styles.content}>
             <Link href="/" className={`${styles.logo} ${openSans.className}`}>
-              <Image src="/images/logo-text.svg" width={140} height={33} alt="HIVE Logo" />
-              <Image src="/images/logo-text-white.svg" width={140} height={33} alt="HIVE Logo" />
+              <Image src="/images/logo-text.svg" width={469} height={118} alt="HIVE Logo" />
+              <Image src="/images/logo-text-white.svg" width={469} height={118} alt="HIVE Logo" />
             </Link>
             <nav className={styles.nav}>
               <ul className={`${styles.list} ${openSans.className}`}>

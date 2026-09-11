@@ -60,7 +60,14 @@ export default function Service() {
             </div>
             <p className={styles.subTitle}>ECサイト制作サービス</p>
             <div className={styles.thumb}>
-              <Image src="/images/works-03.png" width={840} height={464} alt="" />
+              <Image
+                src="/images/works-03.png"
+                width={3841}
+                height={2125}
+                sizes="(max-width: 768px) 100vw, 70vw"
+                alt=""
+                loading="eager"
+              />
             </div>
             <div className={styles.exp}>
               <p>
@@ -88,7 +95,13 @@ export default function Service() {
             </div>
             <p className={styles.subTitle}>高品質なコーディング代行サービス</p>
             <div className={styles.thumb}>
-              <Image src="/images/works-02.png" width={840} height={464} alt="CodeHive" />
+              <Image
+                src="/images/works-02.png"
+                width={2566}
+                height={1419}
+                sizes="(max-width: 768px) 100vw, 70vw"
+                alt="CodeHive"
+              />
             </div>
             <div className={styles.exp}>
               <p>
@@ -105,6 +118,13 @@ export default function Service() {
             </div>
           </li>
         </ul>
+
+        <div className={styles.appDev}>
+          <h3 className={styles.appDevTitle}>アプリ開発・運営</h3>
+          <p className={styles.appDevText}>
+            HIVEでは、暮らしや業務を便利にするスマートフォンアプリ・Webアプリの企画、開発、運営を行っています。
+          </p>
+        </div>
       </Container>
     </section>
   );
