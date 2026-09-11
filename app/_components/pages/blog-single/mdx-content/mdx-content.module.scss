@@ -206,6 +206,7 @@
       line-height: 1.75;
       font-smoothing: auto;
       -webkit-font-smoothing: auto;
+      display: block;
 
       @include sp {
         padding-left: 0;
@@ -217,9 +218,6 @@
         border-left-color: #1b85ff;
         background-color: rgba(#75b1ff, 0.2);
       }
-
-      // test
-      display: block;
     }
 
     pre code {

@@ -25,6 +25,8 @@ export default function MDX({ code }) {
 
   return (
     <article className={`${styles.content} js-toc-content`}>
+      {/* useMDXComponent は content-collections が提供するフックで、コンパイル済みMDXからコンポーネントを生成する公式の使い方 */}
+      {/* eslint-disable-next-line react-hooks/static-components */}
       <Component
         components={{
           code: ({ ...props }) => <code className={`${styles.code}`} {...props} />,

@@ -1,5 +1,6 @@
 @import "@sass-utils";
 
+// tocbotが生成する要素（.toc-wrap / .toc-list / .toc-link など）はグローバルクラスなので :global() で指定する
 .toc {
   // border: 0.4rem solid $c-black;
   margin: 8rem auto 10rem;
@@ -11,75 +12,73 @@
     line-height: 1.5;
   }
 
-  :global {
-    .toc-wrap {
-      padding: 0.8rem 4rem 2.4rem;
+  :global(.toc-wrap) {
+    padding: 0.8rem 4rem 2.4rem;
 
-      @include sp {
-        padding: 0 2rem 1.6rem;
-        margin-top: 0.6rem;
-      }
-    }
-
-    // h2を囲うli
-    .toc-wrap > .toc-list > .toc-list-item {
-      // border-bottom: 1px dashed #d1d1df;
-      padding: 0.8rem 0;
-
-      &:last-child {
-        border-bottom: none;
-      }
-    }
-
-    // h3を囲うol
-    .toc-list.is-collapsible {
+    @include sp {
+      padding: 0 2rem 1.6rem;
       margin-top: 0.6rem;
+    }
+  }
 
-      @include sp {
-        margin-top: 0.8rem;
+  // h2を囲うli
+  :global(.toc-wrap) > :global(.toc-list) > :global(.toc-list-item) {
+    // border-bottom: 1px dashed #d1d1df;
+    padding: 0.8rem 0;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  // h3を囲うol
+  :global(.toc-list.is-collapsible) {
+    margin-top: 0.6rem;
+
+    @include sp {
+      margin-top: 0.8rem;
+    }
+  }
+
+  // h3を囲うli
+  :global(.toc-list.is-collapsible) > :global(.toc-list-item) {
+    margin-top: 0.4rem;
+
+    @include sp {
+      margin-top: 0.6rem;
+    }
+  }
+
+  :global(.toc-link) {
+    display: block;
+    font-weight: 500;
+    color: $c-black;
+    text-decoration: none;
+    transition: color 0.3s;
+
+    @include hover {
+      &:hover {
+        color: $c-link;
+        opacity: 1;
       }
     }
 
-    // h3を囲うli
-    .toc-list.is-collapsible > .toc-list-item {
-      margin-top: 0.4rem;
+    &:global(.node-name--H2) {
+      font-size: 1.5rem;
 
       @include sp {
-        margin-top: 0.6rem;
+        font-size: 1.4rem;
       }
     }
 
-    .toc-link {
-      display: block;
+    &:global(.node-name--H3) {
+      padding-left: 1.4em;
+      font-size: 1.3rem;
       font-weight: 500;
-      color: $c-black;
-      text-decoration: none;
-      transition: color 0.3s;
 
-      @include hover {
-        &:hover {
-          color: $c-link;
-          opacity: 1;
-        }
-      }
-
-      &.node-name--H2 {
-        font-size: 1.5rem;
-
-        @include sp {
-          font-size: 1.4rem;
-        }
-      }
-
-      &.node-name--H3 {
-        padding-left: 1.4em;
-        font-size: 1.3rem;
-        font-weight: 500;
-
-        @include sp {
-          font-size: 1.2rem;
-          padding-left: 1em;
-        }
+      @include sp {
+        font-size: 1.2rem;
+        padding-left: 1em;
       }
     }
   }

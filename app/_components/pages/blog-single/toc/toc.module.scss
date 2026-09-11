@@ -1,68 +1,67 @@
 @import "@sass-utils";
 
+// tocbotが生成する要素（.toc-wrap / .toc-list / .toc-link など）はグローバルクラスなので :global() で指定する
 .toc {
-  :global {
-    .toc-wrap {
-      // margin-top: 1.6rem;
-      border-top: 0.1rem solid #e5e9eb;
+  :global(.toc-wrap) {
+    // margin-top: 1.6rem;
+    border-top: 0.1rem solid #e5e9eb;
+  }
+
+  // h2を囲うli
+  :global(.toc-wrap) > :global(.toc-list) > :global(.toc-list-item) {
+    border-bottom: 0.1rem solid #e5e9eb;
+    padding: 1.2rem 0;
+
+    &:last-child {
+      border-bottom: none;
     }
+  }
 
-    // h2を囲うli
-    .toc-wrap > .toc-list > .toc-list-item {
-      border-bottom: 0.1rem solid #e5e9eb;
-      padding: 1.2rem 0;
+  // h3を囲うol
+  :global(.toc-list.is-collapsible) {
+    margin-top: 0.6rem;
+  }
 
-      &:last-child {
-        border-bottom: none;
+  // h3を囲うli
+  :global(.toc-list.is-collapsible) > :global(.toc-list-item) {
+    margin-top: 0.8rem;
+  }
+
+  :global(.toc-link) {
+    display: block;
+    font-weight: 500;
+    color: #4a4e57;
+    text-decoration: none;
+    transition: opacity 0.3s;
+
+    @include hover {
+      &:hover {
+        // color: $c-link;
+        opacity: 1;
       }
     }
 
-    // h3を囲うol
-    .toc-list.is-collapsible {
-      margin-top: 0.6rem;
+    &:global(.node-name--H2) {
+      // font-weight: bold;
+      font-size: 1.4rem;
     }
 
-    // h3を囲うli
-    .toc-list.is-collapsible > .toc-list-item {
-      margin-top: 0.8rem;
-    }
-
-    .toc-link {
-      display: block;
+    &:global(.node-name--H3) {
       font-weight: 500;
-      color: #4a4e57;
-      text-decoration: none;
-      transition: opacity 0.3s;
+      font-size: 1.2rem;
+      // opacity: 0.7;
 
       @include hover {
         &:hover {
-          // color: $c-link;
           opacity: 1;
         }
       }
+    }
 
-      &.node-name--H2 {
-        // font-weight: bold;
-        font-size: 1.4rem;
-      }
-
-      &.node-name--H3 {
-        font-weight: 500;
-        font-size: 1.2rem;
-        // opacity: 0.7;
-
-        @include hover {
-          &:hover {
-            opacity: 1;
-          }
-        }
-      }
-
-      &.is-active-link {
-        color: $c-link;
-        opacity: 1;
-        // text-decoration: underline;
-      }
+    &:global(.is-active-link) {
+      color: $c-link;
+      opacity: 1;
+      // text-decoration: underline;
     }
   }
 }

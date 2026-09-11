@@ -26,12 +26,12 @@ export default function Mv() {
           </p>
 
           <div className={styles.btns}>
-            <a href="/#service" className={`${styles.btn} ${openSans.className}`}>
+            <Link href="/#service" className={`${styles.btn} ${openSans.className}`}>
               SERVICE
-            </a>
-            <a href="/#contact" className={`${styles.btn} ${openSans.className}`}>
+            </Link>
+            <Link href="/#contact" className={`${styles.btn} ${openSans.className}`}>
               CONTACT
-            </a>
+            </Link>
           </div>
         </div>
       </Container>

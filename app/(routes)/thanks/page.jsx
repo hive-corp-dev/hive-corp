@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { openSans } from "@/app/_utils/fonts";
 import styles from "./thanks-page.module.scss";
 import Container from "@/app/_components/common/container/container";
@@ -46,9 +47,9 @@ export default function ThanksPage() {
           </div>
 
           <div className={styles.btnWrap}>
-            <a href="/" className={`${openSans.className} ${styles.btn}`}>
+            <Link href="/" className={`${openSans.className} ${styles.btn}`}>
               HOME
-            </a>
+            </Link>
           </div>
         </Container>
       </section>

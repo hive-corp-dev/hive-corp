@@ -21,11 +21,12 @@ export async function generateStaticParams() {
   }));
 }
 
-export const generateMetadata = ({ params }) => {
-  const post = allBlogPosts.find((post) => post._meta.path === params.slug);
-  if (!post) throw new Error(`Post not found for slug: ${params.slug}`);
+export const generateMetadata = async ({ params }) => {
+  const { slug } = await params;
+  const post = allBlogPosts.find((post) => post._meta.path === slug);
+  if (!post) throw new Error(`Post not found for slug: ${slug}`);
 
-  return outputMetadata(`${post.title} | ブログ`, `${post.description}`, `/blog/${params.slug}`, {
+  return outputMetadata(`${post.title} | ブログ`, `${post.description}`, `/blog/${slug}`, {
     openGraph: {
       images: [
         {
@@ -36,8 +37,9 @@ export const generateMetadata = ({ params }) => {
   });
 };
 
-export default function BlogPost({ params }) {
-  const post = allBlogPosts.find((post) => post._meta.path === params.slug);
+export default async function BlogPost({ params }) {
+  const { slug } = await params;
+  const post = allBlogPosts.find((post) => post._meta.path === slug);
 
   const { title, category, publishedAt, modifiedAt, thumbnail, tags, mdx, author } = post;
 
@@ -56,7 +58,7 @@ export default function BlogPost({ params }) {
               <AuthorInfo authorId={author} />
             </div> */}
 
-            <SnsShare postUrl={`${HIVE_URL}/blog/${params.slug}`} title={title} />
+            <SnsShare postUrl={`${HIVE_URL}/blog/${slug}`} title={title} />
 
             <div className={styles.archiveBtnWrap}>
               <Link className={`${styles.archiveBtn} ${openSans.className}`} href="/blog">
