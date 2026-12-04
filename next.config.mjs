@@ -34,6 +34,21 @@ const nextConfig = {
       },
     ];
   },
+  // アプリ「はじめて帳」の LP。別の Vercel プロジェクト(hajimetecho)を
+  // /apps/hajimetecho の下にそのまま見せる。LP 側はこの場所に置かれる前提で
+  // ビルドしてあり、リンクやファイルの道はすべて /apps/hajimetecho から始まる。
+  async rewrites() {
+    return [
+      {
+        source: "/apps/hajimetecho",
+        destination: "https://hajimetecho.vercel.app/",
+      },
+      {
+        source: "/apps/hajimetecho/:path*",
+        destination: "https://hajimetecho.vercel.app/:path*",
+      },
+    ];
+  },
 };
 
 export default withContentCollections(nextConfig);
